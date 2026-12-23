@@ -1,0 +1,24 @@
+- slug: philosophy
+  width: 1100
+  height: 1599
+  name: Philosophy
+  painting: Tintoretto, Christ before Pilate
+  alt: Christ stands silent in a white robe before Pilate, who washes his hands
+- slug: technology
+  width: 1256
+  height: 1690
+  name: Technology
+  painting: William Blake, Ezekiel’s Vision
+  alt: A four-faced winged figure strides out of wheels within wheels rimmed with eyes, with God enthroned above
+- slug: world
+  width: 1397
+  height: 1688
+  name: The world
+  painting: Fra Angelico, The Mocking of Christ
+  alt: Christ sits blindfolded and crowned with thorns, holding a globe, while hands without bodies strike him
+- slug: life
+  width: 1345
+  height: 1754
+  name: Life
+  painting: Fra Angelico, Noli me tangere
+  alt: The risen Christ, a hoe on his shoulder, meets Mary Magdalene in a garden

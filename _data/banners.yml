@@ -1,0 +1,77 @@
+# The home page picture. Pick one by name on the "banner" line in index.html.
+# "focus" is the part kept in view when the picture is cropped: across, then down.
+wilderness:
+  file: banner-wilderness.jpg
+  painting: Ivan Kramskoi, Christ in the Wilderness
+  alt: Christ sits alone on a rock in the desert at dawn, hands clasped, looking down
+  focus: 52% 25%
+resurrection:
+  file: banner-resurrection.jpg
+  painting: Matthias Grünewald, The Resurrection
+  alt: The risen Christ lifts his wounded hands, his face dissolving into a great disc of light against the stars
+  focus: 50% 45%
+galilee:
+  file: banner-galilee.jpg
+  painting: Circle of Tintoretto, Christ at the Sea of Galilee
+  alt: Christ stands on the shore and gestures to the disciples in a boat on a dark sea
+  focus: 0% 12%
+transfiguration:
+  file: banner-transfiguration.jpg
+  painting: Giovanni Bellini, The Transfiguration
+  alt: Christ stands in white between Moses and Elijah in a wide autumn landscape
+  focus: 50% 14%
+garden:
+  file: agony-in-the-garden.jpg
+  painting: Giovanni Bellini, The Agony in the Garden
+  alt: Christ kneels in prayer at a rock in Gethsemane as dawn breaks behind him
+  focus: 62% 0%
+ascent:
+  file: banner-ascent.jpg
+  painting: Hieronymus Bosch, Ascent of the Blessed
+  alt: Angels lift souls through a vast tunnel of blue light toward a blazing white opening
+  focus: 40% 62%
+samaritan:
+  file: banner-samaritan.jpg
+  painting: Odilon Redon, Christ and the Samaritan Woman
+  alt: Christ and the Samaritan woman, eyes lowered, in a field of burning red and gold with a glowing flower between them
+  focus: 100% 20%
+creation:
+  file: banner-creation.jpg
+  painting: Giovanni di Paolo, The Creation of the World
+  alt: God, borne by blue seraphim, sets the ringed cosmos turning against a gold sky, beside the trees of Eden
+  focus: 20% 6%
+sunrise:
+  file: banner-sunrise.jpg
+  painting: Albrecht Altdorfer, The Resurrection
+  alt: The risen Christ stands before a huge golden sun in a burning red sky
+  focus: 60% 62%
+tabor:
+  file: banner-tabor.jpg
+  painting: Raphael, The Transfiguration
+  alt: Christ hovers in a blaze of white and blue cloud between Moses and Elijah
+  focus: 50% 0%
+creation-clean:
+  file: banner-creation-clean.jpg
+  painting: Giovanni di Paolo, The Creation of the World (cracks digitally repaired)
+  alt: God, borne by blue seraphim, sets the ringed cosmos turning against a gold sky, beside the trees of Eden
+  focus: 20% 6%
+vision:
+  file: banner-vision.jpg
+  painting: Giovanni di Paolo, illumination for the last canto of Dante’s Paradiso
+  alt: Beatrice flies beside Dante and points to a golden figure in a burst of rays, as a ship crosses a green sea
+  focus: 30% 15%
+sun:
+  file: banner-sun.jpg
+  painting: Giovanni di Paolo, Dante and Beatrice meet Thomas Aquinas in the Heaven of the Sun
+  alt: Dante and Beatrice fly to meet Thomas Aquinas beneath an arc of gold rays, above a circle of scholars with open books
+  focus: 45% 8%
+eagle:
+  file: banner-eagle.jpg
+  painting: Giovanni di Paolo, Dante and Beatrice before the Eagle of Justice
+  alt: Dante and Beatrice fly through deep blue toward a great eagle made of human faces
+  focus: 45% 3%
+heaven:
+  file: banner-heaven.jpg
+  painting: Francesco Botticini, The Assumption of the Virgin
+  alt: Christ enthroned at the top of a golden dome ringed with rows of angels and saints
+  focus: 50% 0%

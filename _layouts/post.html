@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{% assign t = site.data.topics | where: "slug", page.topic | first %}
+{% assign words = content | strip_html | number_of_words %}
+{% assign mins = words | divided_by: 230 | plus: 1 %}
+{% include nav.html %}
+{% assign own = false %}{% if page.image and page.image != "" and page.image != "/assets/paintings/agony-in-the-garden.jpg" %}{% assign own = true %}{% endif %}
+<div class="band">
+  {% if own %}<img src="{{ page.image | relative_url }}" alt="{{ page.image_alt }}">
+  {% elsif t %}<img src="/assets/paintings/{{ t.slug }}.jpg" width="{{ t.width }}" height="{{ t.height }}" alt="{{ t.alt }}">
+  {% else %}<img src="/assets/paintings/life.jpg" alt="The risen Christ meets Mary Magdalene in a garden">{% endif %}
+  <div class="cornice"></div>
+  {% if t %}<a class="tablet" href="/{{ t.slug }}/"><span><span>{{ t.name }}</span></span></a>{% endif %}
+</div>
+<main id="main">
+  <article>
+    <header>
+      <h1>{{ page.title }}</h1>
+      {% if page.description and page.description != "" %}<p class="standfirst">{{ page.description }}</p>{% endif %}
+      <p class="when"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %B %Y" }}</time>, {{ mins }} minute read</p>
+    </header>
+    <div class="prose opening">{% include notes.html %}</div>
+  </article>
+  {% if t and own == false %}<p class="credit">Painting: {{ t.painting }}</p>{% endif %}
+  {% if page.previous or page.next %}
+  <nav class="onward" aria-label="More essays">
+    {% if page.previous %}<p>Before this<a href="{{ page.previous.url | relative_url }}">{{ page.previous.title }}</a></p>{% endif %}
+    {% if page.next %}<p>After this<a href="{{ page.next.url | relative_url }}">{{ page.next.title }}</a></p>{% endif %}
+  </nav>
+  {% endif %}
+</main>

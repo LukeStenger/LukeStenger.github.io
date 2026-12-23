@@ -1,0 +1,15 @@
+---
+layout: default
+---
+{% assign posts = site.posts | where: "topic", page.topic %}
+{% assign t = site.data.topics | where: "slug", page.topic | first %}
+{% include nav.html %}
+<header class="band">
+  <img src="/assets/paintings/{{ t.slug }}.jpg" width="{{ t.width }}" height="{{ t.height }}" alt="{{ t.alt }}">
+  <div class="cornice"></div>
+  <h1 class="tablet"><span><span>{{ page.title }}</span></span></h1>
+  <p class="credit">{{ t.painting }}</p>
+</header>
+<main id="main">
+  {% include list.html posts=posts empty="Nothing here yet." %}
+</main>

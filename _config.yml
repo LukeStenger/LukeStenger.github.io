@@ -1,0 +1,27 @@
+title: Luke Stenger
+description: Essays on philosophy, technology, the world and life.
+author: Luke Stenger
+url: https://lukestenger.github.io
+baseurl: ""
+lang: en
+timezone: America/New_York
+
+permalink: /:title/
+future: true
+markdown: kramdown
+kramdown:
+  input: GFM
+  footnote_backlink_inline: true
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope: { path: "" }
+    values: { image: /assets/paintings/agony-in-the-garden.jpg }
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+exclude: [README.md, Gemfile, Gemfile.lock, vendor, .vscode]

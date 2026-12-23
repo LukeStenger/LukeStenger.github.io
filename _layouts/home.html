@@ -1,0 +1,21 @@
+---
+layout: default
+---
+{% assign banner = site.data.banners[page.banner] %}
+<header class="ceiling">
+  <img src="/assets/paintings/{{ banner.file }}" style="object-position: {{ banner.focus }}" alt="{{ banner.alt }}" fetchpriority="high">
+  <div class="cornice"></div>
+  <h1 class="tablet"><span><span>{{ site.title }}</span></span></h1>
+  <p>{{ site.description }}</p>
+</header>
+<main id="main">
+  <nav class="thrones" aria-label="Topics">
+    {% for t in site.data.topics %}{% capture u %}/{{ t.slug }}/{% endcapture %}
+    <a href="{{ u | relative_url }}">
+      <img src="/assets/paintings/{{ t.slug }}-panel.jpg" width="700" height="933" alt="">
+      <span class="tablet"><span><span>{{ t.name }}</span></span></span>
+    </a>{% endfor %}
+  </nav>
+  {% include list.html posts=site.posts empty="The first essay is on its way." %}
+  <p class="credit">Painting: {{ banner.painting }}</p>
+</main>

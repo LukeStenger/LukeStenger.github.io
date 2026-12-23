@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d5d3cb">
+  <link rel="preload" href="{{ '/assets/fonts/cinzel-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <link rel="icon" href="{{ '/assets/icon.svg' | relative_url }}" type="image/svg+xml">
+  {% feed_meta %}
+  {% seo %}
+</head>
+<body class="{{ page.layout }}">
+  <a class="skip" href="#main">Skip to content</a>
+  {{ content }}
+  <footer><p>&copy; {{ site.time | date: "%Y" }} {{ site.author }}</p><a href="{{ '/feed.xml' | relative_url }}">Subscribe by RSS</a></footer>
+</body>
+</html>

@@ -1,0 +1,147 @@
+@font-face { font-family: Cinzel; font-weight: 400 900; src: url(fonts/cinzel-latin-wght-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Garamond; font-style: normal; font-weight: 400 800; src: url(fonts/eb-garamond-latin-ext-wght-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Garamond; font-style: italic; font-weight: 400 800; src: url(fonts/eb-garamond-latin-ext-wght-italic.woff2) format("woff2"); font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: Garamond; font-style: normal; font-weight: 400 800; src: url(fonts/eb-garamond-greek-wght-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0370-03FF; }
+@font-face { font-family: Garamond; font-style: italic; font-weight: 400 800; src: url(fonts/eb-garamond-greek-wght-italic.woff2) format("woff2"); font-display: swap; unicode-range: U+0370-03FF; }
+@font-face { font-family: Garamond; font-style: normal; font-weight: 400 800; src: url(fonts/eb-garamond-greek-ext-wght-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+1F00-1FFF; }
+@font-face { font-family: Garamond; font-style: italic; font-weight: 400 800; src: url(fonts/eb-garamond-greek-ext-wght-italic.woff2) format("woff2"); font-display: swap; unicode-range: U+1F00-1FFF; }
+@font-face { font-family: Garamond; font-style: normal; font-weight: 400 800; src: url(fonts/eb-garamond-latin-wght-normal.woff2) format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+@font-face { font-family: Garamond; font-style: italic; font-weight: 400 800; src: url(fonts/eb-garamond-latin-wght-italic.woff2) format("woff2"); font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+
+:root {
+  --plaster: #d5d3cb;
+  --stone-light: #f4f3ee;
+  --stone: #b5b1a2;
+  --stone-dark: #77715f;
+  --ink: #2a1d20;
+  --faded: #5b4c4e;
+  --mauve: #b99da5;
+  --lapis: #21458c;
+  --robe: #a63c0c;
+  --inscription: Cinzel, "Trajan Pro", Georgia, serif;
+  --text: Garamond, "Hoefler Text", Georgia, serif;
+  --edge: clamp(1.25rem, 4vw, 3rem);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--plaster); -webkit-text-size-adjust: 100%; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; color: var(--ink); font: 400 1.375rem/1.5 var(--text); }
+img { display: block; }
+h1, h2, h3 { font-weight: 500; text-wrap: balance; overflow-wrap: break-word; }
+a { color: var(--lapis); text-decoration-thickness: 1px; text-underline-offset: .16em; }
+a:hover { color: var(--robe); }
+:focus-visible { outline: 3px solid var(--lapis); outline-offset: 4px; }
+::selection { background: var(--lapis); color: var(--stone-light); }
+main { width: 100%; max-width: 72rem; margin: 0 auto; padding: 0 var(--edge); }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 3; background: var(--stone-light); padding: .3rem .8rem; }
+
+/* The painted marble: a moulding under each painting, and the name tablets the sibyls sit above */
+.cornice { height: 2.5rem; background:
+  repeating-linear-gradient(90deg, var(--stone-light) 0 .8rem, var(--stone-dark) .8rem .9rem, var(--stone) .9rem 1.2rem) 0 .95rem / 100% .7rem no-repeat,
+  linear-gradient(var(--stone-dark) 0 .12rem, var(--stone-light) .12rem .5rem, var(--stone) .5rem .8rem, var(--stone-dark) .8rem .95rem, var(--stone) .95rem 1.65rem, var(--stone-dark) 1.65rem 1.78rem, var(--stone-light) 1.78rem 2.1rem, var(--stone) 2.1rem 2.35rem, var(--stone-dark) 2.35rem); }
+.tablet { --bite: .5rem; --band: .5rem; display: block; width: fit-content; position: relative; margin: 0 auto; font: 500 1.05rem/1.1 var(--inscription); letter-spacing: .14em; text-transform: uppercase; text-align: center; color: var(--ink); text-decoration: none; filter: drop-shadow(0 .15rem .1rem rgb(42 29 32 / .45)); }
+.tablet::before { content: ""; position: absolute; inset: 30% calc(var(--bite) * -1.6); background: var(--stone-light); }
+.tablet > span { display: block; position: relative; padding: var(--band); background: var(--stone-light);
+  -webkit-mask: radial-gradient(circle var(--bite) at 0 0, #0000 97%, #000) 0 0, radial-gradient(circle var(--bite) at 100% 0, #0000 97%, #000) 100% 0, radial-gradient(circle var(--bite) at 0 100%, #0000 97%, #000) 0 100%, radial-gradient(circle var(--bite) at 100% 100%, #0000 97%, #000) 100% 100%;
+  mask: radial-gradient(circle var(--bite) at 0 0, #0000 97%, #000) 0 0, radial-gradient(circle var(--bite) at 100% 0, #0000 97%, #000) 100% 0, radial-gradient(circle var(--bite) at 0 100%, #0000 97%, #000) 0 100%, radial-gradient(circle var(--bite) at 100% 100%, #0000 97%, #000) 100% 100%;
+  -webkit-mask-size: 51% 51%; mask-size: 51% 51%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.tablet > span > span { display: block; padding: .65em .8em .6em .94em; background: var(--mauve); }
+
+/* Home */
+.ceiling { text-align: center; }
+.ceiling > img { width: 100%; height: min(66vh, 37vw); min-height: 17rem; object-fit: cover; object-position: 62% 0; }
+.ceiling .tablet { --bite: clamp(.7rem, 1.6vw, 1.3rem); --band: clamp(.5rem, 1vw, .85rem); margin-top: clamp(-5rem, -6vw, -3.6rem); z-index: 1; font-size: clamp(1.55rem, 5vw, 4rem); max-width: calc(100% - 4rem); }
+.ceiling p { margin: 1.75rem auto 0; padding: 0 var(--edge); font-size: clamp(1.4rem, 2.2vw, 1.75rem); font-style: italic; line-height: 1.3; text-wrap: balance; }
+.thrones { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 2.4vw, 2rem); margin: 3rem 0 4.5rem; }
+.thrones a { text-decoration: none; min-width: 0; }
+.thrones img { width: 100%; height: auto; border: .55rem solid; border-color: var(--stone-light) var(--stone) var(--stone) var(--stone-light); outline: 1px solid var(--stone-dark); }
+.thrones .tablet { margin-top: -1.5rem; font-size: clamp(.8rem, 1.35vw, 1.05rem); white-space: nowrap; }
+.thrones .tablet > span > span, a.tablet > span > span { transition: background-color .15s; }
+.thrones a:hover .tablet > span > span, a.tablet:hover > span > span { background: var(--stone-light); }
+
+main > .credit { margin-top: 4rem; }
+
+/* Lists of essays */
+.year { font: 500 1.35rem/1 var(--inscription); letter-spacing: .08em; margin: 3rem 0 0; padding-bottom: .8rem; border-bottom: 1px solid var(--stone-dark); }
+.essays { list-style: none; margin: 0; padding: 0; }
+.essays li { padding: 1.5rem 0; border-bottom: 1px solid var(--stone); display: grid; grid-template-columns: 1fr 8.5rem; column-gap: 2rem; align-items: baseline; }
+.essays h3 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); line-height: 1.1; letter-spacing: -.01em; margin: 0; }
+.essays h3 a { color: var(--ink); text-decoration: none; }
+.essays h3 a:hover { color: var(--robe); }
+.essays p { grid-column: 1; margin: .4rem 0 0; max-width: 58ch; color: var(--faded); line-height: 1.35; }
+.essays time { grid-column: 2; grid-row: 1; color: var(--faded); text-align: right; }
+.empty { font-size: 1.9rem; line-height: 1.2; font-style: italic; text-align: center; margin: 3rem 0; }
+
+/* Inner pages */
+.nav { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .1rem 2rem; width: 100%; max-width: 72rem; margin: 0 auto; padding: 1rem var(--edge); }
+.nav span { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.nav a { color: var(--ink); text-decoration: none; padding: .2rem 0; }
+.nav a:hover { color: var(--robe); }
+.nav [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-decoration-color: var(--lapis); }
+.nav .home-link { font: 500 1.15rem/1.4 var(--inscription); letter-spacing: .1em; text-transform: uppercase; }
+.band { text-align: center; }
+.band { padding-top: 1rem; }
+.band > img { width: auto; height: auto; max-width: calc(100% - 2 * var(--edge)); max-height: min(76vh, 46rem); margin: 0 auto; border: .6rem solid; border-color: var(--stone-light) var(--stone) var(--stone) var(--stone-light); outline: 1px solid var(--stone-dark); }
+.post .band > img { max-height: min(56vh, 32rem); }
+.band .tablet { margin-top: -3.6rem; font-size: clamp(1.05rem, 1.8vw, 1.4rem); --bite: .7rem; --band: .55rem; }
+.band h1.tablet { font-size: clamp(1.5rem, 3.6vw, 2.7rem); margin-top: -4.4rem; }
+.credit { margin: 1rem 0 0; text-align: center; font-style: italic; color: var(--faded); }
+
+article { max-width: 35rem; margin: 0 auto; }
+article header { text-align: center; margin: clamp(2.5rem, 6vh, 4rem) calc(50% - min(24rem, 50vw - var(--edge))) 0; }
+article h1 { font-size: clamp(2.5rem, 6vw, 4.25rem); line-height: 1.02; letter-spacing: -.018em; margin: 0; }
+.standfirst { font-size: 1.6rem; line-height: 1.3; font-style: italic; margin: 1.1rem auto 0; max-width: 36ch; text-wrap: balance; }
+.when { color: var(--faded); margin: 1.1rem 0 0; }
+
+.prose { margin-top: 3rem; overflow-wrap: break-word; }
+.prose > :first-child { margin-top: 0; }
+.prose p, .prose ul, .prose ol { margin: 0 0 1.05em; }
+.opening > p:first-child::first-letter { font: 500 7.1rem/.72 var(--inscription); float: left; color: var(--lapis); padding: .06em .06em 0 0; }
+.prose li { margin-bottom: .35em; }
+.prose h2 { font-size: 2.1rem; line-height: 1.12; margin: 1.9em 0 .55em; }
+.prose h3 { font-size: 1.6rem; line-height: 1.2; font-style: italic; margin: 1.7em 0 .5em; }
+.prose blockquote { margin: 1.6em 0; padding: 0 1.6em; font-style: italic; }
+.prose blockquote em { font-style: normal; }
+.prose hr { border: 0; width: 7rem; height: .5rem; margin: 3rem auto; background: linear-gradient(var(--stone-dark) 0 1px, var(--stone-light) 1px 5px, var(--stone-dark) 5px 6px, #0000 6px); }
+.prose img { max-width: 100%; height: auto; }
+.prose table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1.6em 0; }
+.prose th, .prose td { text-align: left; padding: .4em 1.2em .4em 0; border-bottom: 1px solid var(--stone); }
+.prose code { font: .76em/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--stone-light); padding: .1em .3em; }
+.prose pre { overflow-x: auto; background: var(--stone-light); padding: 1.1rem 1.3rem; margin: 1.6em 0; line-height: 1.5; }
+.prose pre code { padding: 0; background: none; }
+.highlight .c, .highlight .c1, .highlight .cm { color: var(--faded); font-style: italic; }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kc, .highlight .kt { color: var(--robe); }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .mi, .highlight .mf { color: var(--lapis); }
+sup { line-height: 0; font-size: .7em; }
+.footnotes { font-size: 1.15rem; line-height: 1.4; margin-top: 3.5rem; padding-top: 1.4rem; border-top: 1px solid var(--stone-dark); }
+.footnotes ol { padding-left: 1.3em; }
+.footnote, .reversefootnote { text-decoration: none; padding: 0 .15em; }
+:target { scroll-margin-top: 2rem; }
+.footnotes li:target { background: var(--stone-light); }
+
+.onward { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 3rem; max-width: 48rem; margin: 5rem auto 0; padding-top: 1.5rem; border-top: 1px solid var(--stone-dark); }
+.onward p { margin: 0; color: var(--faded); }
+.onward a { display: block; font-size: 1.65rem; line-height: 1.15; color: var(--ink); text-decoration: none; margin-top: .2rem; }
+.onward a:hover { color: var(--robe); }
+
+footer { margin-top: auto; padding: 5rem var(--edge) 2rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 2rem; font-size: 1.15rem; color: var(--faded); }
+footer p { margin: 0; }
+footer a { color: var(--faded); }
+
+@media (max-width: 46rem) {
+  body { font-size: 1.3rem; }
+  .ceiling > img { height: 21rem; }
+  .thrones { grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem; margin: 2.5rem 0 3.5rem; }
+  .thrones .tablet { font-size: .8rem; letter-spacing: .08em; }
+  .essays li { display: block; }
+  .essays time { display: block; text-align: left; margin-top: .3rem; }
+  .prose blockquote { padding: 0 1em; }
+  .nav { justify-content: center; text-align: center; }
+  .nav span { justify-content: center; gap: 0 1.1rem; }
+}
+@media print {
+  html, body { background: #fff; color: #000; }
+  .nav, .band, .onward, footer { display: none; }
+}

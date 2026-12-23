@@ -1,0 +1,29 @@
+{%- comment -%}
+Turns ((note: like this)) into a numbered footnote.
+{%- endcomment -%}
+{%- assign text = content | replace: " ((note:", "((note:" -%}
+{%- if text contains "((note:" -%}
+{%- assign parts = text | split: "((note:" -%}
+{%- assign out = parts[0] -%}{%- assign notes = "" -%}{%- assign n = 0 -%}
+{%- for part in parts offset: 1 -%}
+{%- assign note = part | split: "))" | first -%}
+{%- assign closed = true -%}
+{%- unless part contains "))" -%}{%- assign closed = false -%}{%- endunless -%}
+{%- if note contains "</p>" -%}{%- assign closed = false -%}{%- endif -%}
+{%- if closed -%}
+{%- assign n = n | plus: 1 -%}
+{%- assign cut = note | append: "))" -%}
+{%- assign rest = part | remove_first: cut -%}
+{%- assign lead = rest | slice: 0 -%}
+{%- if lead == ")" -%}{%- assign note = note | append: ")" -%}{%- assign rest = rest | remove_first: ")" -%}{%- endif -%}
+{%- capture mark -%}<sup id="noteref-{{ n }}"><a href="#note-{{ n }}" class="footnote" aria-label="Note {{ n }}">{{ n }}</a></sup>{%- endcapture -%}
+{%- capture item -%}<li id="note-{{ n }}"><p>{{ note | strip }} <a href="#noteref-{{ n }}" class="reversefootnote" aria-label="Back to the text">&#8617;</a></p></li>{%- endcapture -%}
+{%- assign out = out | append: mark | append: rest -%}
+{%- assign notes = notes | append: item -%}
+{%- else -%}
+{%- assign out = out | append: "((note:" | append: part -%}
+{%- endif -%}
+{%- endfor -%}
+{{ out }}
+{%- if n > 0 -%}<div class="footnotes" role="doc-endnotes"><ol>{{ notes }}</ol></div>{%- endif -%}
+{%- else -%}{{ content }}{%- endif -%}

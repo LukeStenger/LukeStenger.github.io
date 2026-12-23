@@ -1,0 +1,94 @@
+# Settings for the writing page: https://app.pagescms.org/github/LukeStenger/LukeStenger.github.io
+media:
+  input: assets/uploads
+  output: /assets/uploads
+  categories: [image]
+  rename: safe
+
+settings:
+  content:
+    merge: true
+
+content:
+  - name: essays
+    label: Essays
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    subfolders: false
+    view:
+      primary: title
+      fields: [title, topic, published, date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: body
+        label: Essay
+        type: rich-text
+        options:
+          preserve:
+            - start: '[^'
+              end: ']'
+      - name: topic
+        label: Topic
+        type: select
+        required: true
+        options:
+          values:
+            - { value: philosophy, label: Philosophy }
+            - { value: technology, label: Technology }
+            - { value: world, label: The world }
+            - { value: life, label: Life }
+      - name: published
+        label: Show on the site
+        description: Turn this off to keep it as a draft.
+        type: boolean
+        default: true
+      - name: description
+        label: One-line summary
+        description: Optional. Shown under the title.
+        type: text
+      - name: date
+        label: Date
+        description: Optional. Leave empty to use the day you created it.
+        type: date
+      - name: image
+        label: Picture
+        description: Optional. Replaces the topic's painting at the top.
+        type: image
+      - name: image_alt
+        label: What the picture shows
+        description: Optional. Read aloud to people who can't see it.
+        type: string
+
+  - name: home
+    label: Home page
+    type: file
+    path: index.html
+    fields:
+      - name: banner
+        label: Banner painting
+        type: select
+        required: true
+        options:
+          values:
+            - { value: creation-clean, label: "Giovanni di Paolo: Creation of the World" }
+            - { value: sun, label: "Giovanni di Paolo: Dante meets Aquinas" }
+            - { value: vision, label: "Giovanni di Paolo: Dante's last vision" }
+            - { value: eagle, label: "Giovanni di Paolo: The Eagle of Justice" }
+            - { value: heaven, label: "Botticini: Dome of angels" }
+            - { value: resurrection, label: "Grünewald: Resurrection" }
+            - { value: ascent, label: "Bosch: Ascent of the Blessed" }
+            - { value: samaritan, label: "Redon: Christ and the Samaritan Woman" }
+            - { value: sunrise, label: "Altdorfer: Resurrection" }
+            - { value: tabor, label: "Raphael: Transfiguration" }
+            - { value: transfiguration, label: "Bellini: Transfiguration" }
+            - { value: wilderness, label: "Kramskoi: Christ in the Wilderness" }
+            - { value: galilee, label: "Circle of Tintoretto: Sea of Galilee" }
+            - { value: garden, label: "Bellini: Agony in the Garden" }
+            - { value: creation, label: "Giovanni di Paolo: Creation, with cracks" }

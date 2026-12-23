@@ -1,0 +1,5 @@
+<nav class="nav" aria-label="Site">
+  <a class="home-link" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <span>{% for t in site.data.topics %}{% capture u %}/{{ t.slug }}/{% endcapture %}<a href="{{ u | relative_url }}"{% if page.url == u %} aria-current="page"{% endif %}>{{ t.name }}</a>
+  {% endfor %}</span>
+</nav>
